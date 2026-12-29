@@ -1,0 +1,421 @@
+
+// ---------- Παλαιό Φάληρο: /tour/palaio-faliro ----------
+add_action('init', function () {
+  $path = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '', '/');
+  if ($path !== 'tour/palaio-faliro') return;
+  status_header(200);
+  nocache_headers();
+  header('Content-Type: text/html; charset=utf-8');
+  header('X-Robots-Tag: noindex');
+  echo homie_tour_html_palaio_faliro();
+  exit;
+});
+
+function homie_tour_html_palaio_faliro() {
+  return <<<'HOMIEHTML'
+<!DOCTYPE html>
+<html lang="el">
+<head><script>window.ASSETS={"p1.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p1.jpg", "p1n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p1n.jpg", "p2.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p2.jpg", "p2n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p2n.jpg", "p3.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p3.jpg", "p3n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p3n.jpg", "p4.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p4.jpg", "p4n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p4n.jpg", "p5.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p5.jpg", "p5n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p5n.jpg", "p6.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p6.jpg", "p6n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p6n.jpg", "p7.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p7.jpg", "p7n.jpg": "/wp-content/uploads/2026/12/homie-tour-faliro-p7n.jpg", "intro.mp4": "/wp-content/uploads/2026/12/homie-tour-faliro-intro.mp4", "tv2.mp4": "/wp-content/uploads/2026/12/homie-tour-tv2.mp4", "tv3.mp4": "/wp-content/uploads/2026/12/homie-tour-tv3.mp4", "tv4.mp4": "/wp-content/uploads/2026/12/homie-tour-tv4.mp4"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>HOMIE Virtual Tour · Παλαιό Φάληρο</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #c.drag{cursor:grabbing}
+  #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .glass{background:rgba(20,20,20,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #badge{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));width:118px;opacity:.72;z-index:5;pointer-events:none;filter:drop-shadow(0 0 3px rgba(0,0,0,.55)) drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  #banner{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(14,14,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;font-size:13px;letter-spacing:.4px;color:rgba(255,255,255,.88)}
+  #banner img{height:24px;display:block}
+  #banner .sep{width:1px;height:16px;background:rgba(255,255,255,.3)}
+  #banner a{color:inherit;text-decoration:none;font-weight:600}
+  :root{--bh:42px}
+  #bar{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(var(--bh) + 12px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;border-radius:999px;padding:5px 6px 5px 16px;z-index:5}
+  #room{font-size:14px;font-weight:600;letter-spacing:.4px;white-space:nowrap;padding-right:6px}
+  .ib{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.85}
+  .ib:hover{opacity:1;background:rgba(255,255,255,.08)}
+  .ib svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* wall plate in the style of a Living Light plate: knob dimmer + push button */
+  #plate{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--bh) + 12px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:6px;padding:10px;border-radius:14px;
+    background:linear-gradient(160deg,#3a3a3c,#262628);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.4)}
+  .mod{width:58px;height:104px;border-radius:5px;background:linear-gradient(180deg,#2d2d2f,#232325);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;position:relative}
+  #knobWrap{cursor:grab;touch-action:none}
+  #knob{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#4a4a4d,#1d1d1f 70%);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.12);position:relative}
+  #knob::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:9px;margin-left:-1px;border-radius:1px;background:#d9d9d9}
+  .tick{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.28)}
+  #snd{cursor:pointer;border:0;padding:0}
+  #snd .key{position:absolute;inset:6px;border-radius:3px;background:linear-gradient(180deg,#303032,#262628);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  #snd:active .key{box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+  #snd svg{width:18px;height:18px;stroke:#cfcfcf;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  #snd .led{position:absolute;bottom:10px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e8e8e8;opacity:.75}
+  #snd.off .led{opacity:.12}
+  #snd.off .wave{display:none}
+  .lbl{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.8px;color:rgba(255,255,255,.55)}
+  #plate.nodim #knobMod{display:none}
+
+  #hint{position:fixed;left:50%;transform:translateX(-50%);top:max(18px,env(safe-area-inset-top));border-radius:10px;padding:8px 14px;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;z-index:6}
+  #start{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at center,rgba(24,24,24,.8),rgba(0,0,0,.96))}
+  #start img{width:min(68vw,340px)}
+  #go{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:17px;padding:13px 32px;border-radius:999px;cursor:pointer;letter-spacing:.5px}
+  #go:hover{background:rgba(255,255,255,.08)}
+  #go:disabled{opacity:.5;cursor:default}
+  #sub{font-size:13px;opacity:.7;text-align:center;padding:0 24px;max-width:520px;line-height:1.55}
+  #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
+  #edit{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));z-index:8;display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:min(96vw,720px);padding:8px 10px;border-radius:12px;background:rgba(14,14,14,.88);font-size:13px}
+  body.editing #edit{display:flex}
+  body.editing #hint{display:none}
+  #edit b{font-weight:600;padding:0 6px}
+  #edit button,#edit select{font:inherit;font-size:14px;color:#fff;background:#2b2b2d;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;cursor:pointer;min-height:36px}
+  #edit button:disabled{opacity:.4;cursor:default}
+  #edit #eInfo{opacity:.75;padding:0 4px}
+  #codeBox{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+  #codeBox div{background:#1c1c1e;border-radius:12px;padding:16px;width:min(92vw,560px);display:flex;flex-direction:column;gap:10px;font-size:14px}
+  #codeBox textarea{width:100%;height:140px;font:12px/1.4 ui-monospace,Menlo,monospace;background:#111;color:#ddd;border:1px solid #333;border-radius:8px;padding:8px;box-sizing:border-box}
+  #codeBox button{align-self:flex-end;font:inherit;color:#fff;background:#2b2b2d;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 14px;cursor:pointer}
+  @media (max-width:520px){#badge{width:92px}#banner{gap:7px;font-size:9.6px;letter-spacing:0;padding-left:6px;padding-right:6px}#banner img{height:15px}#banner .sep{height:12px}:root{--bh:36px}.mod{width:50px;height:92px}#knob{width:38px;height:38px}}
+
+  #intro{position:fixed;inset:0;z-index:11;background:#000;transition:opacity 1s;overflow:hidden}
+  #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #intro .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 60%)}
+  #intro .txt{position:absolute;left:max(28px,5vw);bottom:max(56px,9vh);right:24px;color:#fff}
+  #intro .t{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+  #intro .t.on{opacity:1;transform:none}
+  #intro img{width:min(46vw,230px);display:block;margin-bottom:14px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+  #intro .vt{font-size:clamp(13px,1.6vw,16px);letter-spacing:.42em;text-transform:uppercase;opacity:.9;margin-bottom:22px}
+  #intro .loc{font-size:clamp(12px,1.4vw,14px);letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+  #intro .loc b{font-weight:500;opacity:1}
+  #intro .prj{font-size:clamp(22px,3.4vw,38px);font-weight:300;letter-spacing:.02em;line-height:1.15;max-width:760px}
+  #intro .skip{position:absolute;right:max(18px,3vw);top:max(18px,env(safe-area-inset-top));background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;cursor:pointer}
+  #intro .attr{position:absolute;right:10px;bottom:6px;font-size:9px;color:rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="fade"></div>
+<img id="badge" src="/wp-content/plugins/homie-tour/logo.png" alt="HOMIE Design Studio">
+<div id="banner"><img src="/wp-content/plugins/homie-tour/logo.png" alt="HOMIE"><span class="sep"></span><span>Designed by Constantinos Polychroniou</span><span class="sep"></span><a href="tel:+306974488711">+30 697 448 8711</a></div>
+<div id="bar" class="glass">
+  <span id="room"></span>
+  <button class="ib" id="eOpen" title="Επεξεργασία βελακιών" style="display:none"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
+  <button class="ib" id="fs" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="plate">
+  <div class="mod" id="knobMod"><div id="knobWrap"><div id="knob"></div></div></div>
+  <button class="mod" id="snd" title="Ήχος"><span class="key"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="wave" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7.5a6.5 6.5 0 0 1 0 9"/></svg></span><span class="led"></span></button>
+</div>
+<div id="hint" class="glass"></div>
+<div id="edit">
+  <b>Επεξεργασία</b>
+  <span id="eInfo">Σύρε ένα βελάκι στη θέση του</span>
+  <select id="eTo" title="Προορισμός"></select>
+  <select id="eType" title="Τύπος"><option value="f">↑ Μπροστά</option><option value="l">↰ Στροφή αριστερά</option><option value="r">↱ Στροφή δεξιά</option><option value="s">◉ Στάση</option></select>
+  <button id="eAdd">+ Βελάκι</button>
+  <button id="eDel" disabled>Διαγραφή</button>
+  <button id="eGo" disabled>Μετάβαση</button>
+  <button id="eCopy">Αντιγραφή κωδικού</button>
+  <button id="eExit">Τέλος</button>
+</div>
+<div id="codeBox"><div><span>Στείλε μου αυτόν τον κωδικό στη συνομιλία και θα κλειδώσω τις θέσεις για όλους:</span><textarea id="codeTxt" readonly></textarea><button id="codeClose">Κλείσιμο</button></div></div>
+<div id="load">Φόρτωση…</div>
+<div id="intro">
+  <video id="introV" muted playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="txt">
+    <img class="t" id="iLogo" src="/wp-content/plugins/homie-tour/logo.png" alt="HOMIE Design Studio">
+    <div class="t vt" id="iVt">Virtual Tour</div>
+    <div class="t loc" id="iLoc"></div>
+    <div class="t prj" id="iPrj"></div>
+  </div>
+  <button class="skip" id="iSkip">Παράλειψη ›</button>
+</div>
+<div id="start">
+  <img src="/wp-content/plugins/homie-tour/logo.png" alt="HOMIE Design Studio">
+  <button id="go" disabled>Φόρτωση…</button>
+  <div id="sub">Σύρε για να κοιτάξεις γύρω · Πάτα τα βελάκια για να περπατήσεις · Με ήχο</div>
+</div>
+<script>
+const INTRO={place:'Παλαιό Φάληρο, Αττικής',project:'Apartment interior design'};
+(function(){
+  const box=document.getElementById('intro'),v=document.getElementById('introV');
+  document.getElementById('iLoc').innerHTML='Τοποθεσία · <b>'+INTRO.place+'</b>';
+  document.getElementById('iPrj').textContent=INTRO.project;
+  const show=(id,t)=>setTimeout(()=>{const e=document.getElementById(id);if(e)e.classList.add('on');},t);
+  let done=false;
+  function end(){if(done)return;done=true;box.style.opacity=0;box.style.pointerEvents='none';setTimeout(()=>box.remove(),1100);}
+  document.getElementById('iSkip').onclick=end;
+  v.addEventListener('ended',()=>setTimeout(end,900));
+  v.addEventListener('error',end);
+  v.src=(window.ASSETS&&window.ASSETS['intro.mp4'])||'assets/intro.mp4';
+  const p=v.play(); if(p&&p.catch)p.catch(()=>{ /* autoplay blocked: still show the titles, then continue */ ['iLogo','iVt','iLoc','iPrj'].forEach(i=>document.getElementById(i).classList.add('on')); setTimeout(end,4500); });
+  v.addEventListener('playing',()=>{show('iLogo',200);show('iVt',800);show('iLoc',2400);show('iPrj',3000);},{once:true});
+  setTimeout(()=>{if(v.paused&&!done&&v.currentTime===0){['iLogo','iVt','iLoc','iPrj'].forEach(i=>document.getElementById(i).classList.add('on'));setTimeout(end,4500);}},2500);
+  window.__intro={end};
+})();
+</script>
+<script src="/wp-content/plugins/homie-tour/three.min.js"></script>
+<script>
+(()=>{
+const A = id => (window.ASSETS && window.ASSETS[id]) || ('assets/'+id);
+
+// ---------- tour data (u,v = equirect coords 0..1) ----------
+const PANOS = {
+  p1:{name:'Είσοδος', start:0.47, links:[['p2',.295,.70],['p3',.485,.655],['p4',.546,.60]]},
+  p2:{name:'Κουζίνα', start:0.555, links:[['p1',.70,.645],['p3',.435,.64],['p4',.474,.58]],
+      tv:{c:[[.5042,.4729],[.5470,.4668],[.5470,.5336],[.5042,.5279]]}},
+  p3:{name:'Σαλόνι', start:0.52, links:[['p4',.385,.645],['p1',.665,.61],['p2',.80,.62]],
+      tv:{c:[[.4554,.4488],[.5484,.4502],[.5484,.5505],[.4554,.5517]]}},
+  p4:{name:'Διάδρομος', start:0.515, links:[['p3',.53,.70],['p1',.518,.60],['p5',.765,.72],['p6',.955,.70],['p7',.32,.70]]},
+  p5:{name:'Μπάνιο', start:0.53, links:[['p4',.285,.745]]},
+  p6:{name:'Παιδικό δωμάτιο', start:0.42, links:[['p4',.835,.68]]},
+  p7:{name:'Κύριο υπνοδωμάτιο', start:0.62, links:[['p4',.31,.645]]},
+};
+const toL=a=>({to:a[0],u:a[1],v:a[2],t:a[3]||'s'});
+for(const k in PANOS){PANOS[k].img=k+'.jpg';PANOS[k].night=k+'n.jpg';PANOS[k].links=PANOS[k].links.map(toL);}
+// positions locked by the owner (edit mode code goes here)
+const BAKED={"p1":[["p2",0.2953,0.6756,"s"],["p3",0.4724,0.5852,"s"],["p4",0.5465,0.5724,"f"]],"p2":[["p1",0.6918,0.6487,"s"],["p3",0.4458,0.6257,"s"],["p4",0.4746,0.5761,"f"]],"p3":[["p4",0.3867,0.6239,"l"],["p1",0.6727,0.5865,"s"],["p2",0.7892,0.6403,"s"]],"p4":[["p3",0.5315,0.6876,"r"],["p1",0.5167,0.5838,"s"],["p5",0.7694,0.7158,"s"],["p6",0.9604,0.7044,"s"],["p7",0.3108,0.7034,"s"]],"p5":[["p4",0.307,0.7413,"s"],["p7",0.3263,0.6545,"f"],["p6",0.2696,0.6695,"l"]],"p6":[["p7",0.8357,0.5211,"l"],["p4",0.8522,0.6375,"s"]],"p7":[["p4",0.3141,0.6292,"s"],["p6",0.3159,0.572,"r"],["p3",0.3169,0.5155,"l"]],"_tv":{"p2":[[0.5042,0.4729],[0.547,0.4668],[0.547,0.5336],[0.5042,0.5279]],"p3":[[0.4554,0.4488],[0.5484,0.4502],[0.5484,0.5505],[0.4554,0.5517]]}};
+if(BAKED){for(const k in PANOS)if(BAKED[k])PANOS[k].links=BAKED[k].map(toL);for(const k in (BAKED._tv||{}))PANOS[k].tv.c=BAKED._tv[k];}
+const KEY='homieFaliro';           // own storage: never mixes with the other tours on the same site
+try{const m=JSON.parse(localStorage.getItem(KEY+'Mesh')||'null');if(m)for(const k in m)if(PANOS[k]&&PANOS[k].tv)PANOS[k].tv.c=m[k];}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(KEY+'Links')||'null');if(saved)for(const k in saved)if(PANOS[k])PANOS[k].links=saved[k];}catch(e){}
+const DIM_MIN=0.35;              // lights never go fully off
+const VOL={tv:1.0, tvFloor:0.35};
+
+// ---------- three setup ----------
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,1,0.1,1000);
+const R=500;
+function dir(u,v){const ph=2*Math.PI*u, th=Math.PI*v;return new THREE.Vector3(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th));}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?90:75;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+const loader=new THREE.TextureLoader(), texCache={};
+function loadTex(id){
+  if(!texCache[id]) texCache[id]=new Promise((res,rej)=>loader.load(A(id),t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.encoding=THREE.sRGBEncoding;res(t);},undefined,rej));
+  return texCache[id];
+}
+const sphGeo=new THREE.SphereGeometry(R,96,64); sphGeo.scale(-1,1,1);
+const matA=new THREE.MeshBasicMaterial({transparent:true,opacity:1,depthWrite:false});
+const matB=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+const sphA=new THREE.Mesh(sphGeo,matA), sphB=new THREE.Mesh(sphGeo,matB);
+sphA.renderOrder=0; sphB.renderOrder=1; scene.add(sphA,sphB);
+
+// scale the 4 corner rays so they form a real flat rectangle: the picture then follows true perspective
+function planeQuad(d){const m=new THREE.Matrix3().set(d[1].x,-d[2].x,d[3].x,d[1].y,-d[2].y,d[3].y,d[1].z,-d[2].z,d[3].z);
+  if(Math.abs(m.determinant())<1e-9)return d;const t=d[0].clone().applyMatrix3(m.invert());
+  return Math.min(t.x,t.y,t.z)>0.1?[d[0],d[1].multiplyScalar(t.x),d[2].multiplyScalar(t.y),d[3].multiplyScalar(t.z)]:d;}
+function patchGeo(c,r,seg=20){
+  const d=planeQuad(c.map(p=>dir(p[0],p[1]))), g=new THREE.BufferGeometry(), pos=[],uv=[],idx=[];
+  for(let j=0;j<=seg;j++)for(let i=0;i<=seg;i++){const s=i/seg,t=j/seg;
+    const p=d[0].clone().lerp(d[1],s).lerp(d[3].clone().lerp(d[2],s),t).normalize().multiplyScalar(r);
+    pos.push(p.x,p.y,p.z); uv.push(s,1-t);}
+  for(let j=0;j<seg;j++)for(let i=0;i<seg;i++){const a=j*(seg+1)+i,b=a+1,cc=a+seg+1,dd=cc+1;idx.push(a,cc,b,b,cc,dd);}
+  g.setIndex(idx); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  return g;
+}
+function centerDir(c){const v=new THREE.Vector3();c.forEach(p=>v.add(dir(p[0],p[1])));return v.normalize();}
+
+// ---------- media ----------
+function mkVideo(id){const v=document.createElement('video');v.src=A(id);v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.crossOrigin='anonymous';return v;}
+const vTV=['tv2.mp4','tv3.mp4','tv4.mp4'].map(mkVideo);
+vTV.forEach(v=>{v.loop=false;v.addEventListener('ended',()=>{if(vTV[ch]===v)switchChannel();});});
+const texTV=vTV.map(v=>{const t=new THREE.VideoTexture(v);t.encoding=THREE.sRGBEncoding;return t;});
+let ch=0;
+const hasTV=()=>!!(cur&&PANOS[cur].tv);
+const tvMesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({map:texTV[0],depthTest:false,transparent:true}));
+tvMesh.renderOrder=3;
+function fitTV(){tvMesh.geometry.dispose();tvMesh.geometry=patchGeo(PANOS[cur].tv.c,R*0.97);tvDir.copy(centerDir(PANOS[cur].tv.c));}
+const tvDir=new THREE.Vector3(1,0,0);
+
+// ---------- audio (directional) ----------
+let actx=null, master=null, muted=false; const sources=[];
+function addSrc(node,on,d,base,floor){const g=actx.createGain();g.gain.value=0;const p=actx.createStereoPanner?actx.createStereoPanner():null;node.connect(g);if(p){g.connect(p);p.connect(master);}else g.connect(master);sources.push({g,p,d,on,base,floor});}
+function initAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); master=actx.createGain(); master.connect(actx.destination);
+  const tvBus=actx.createGain();
+  vTV.forEach((v,i)=>{const n=actx.createMediaElementSource(v);const g=actx.createGain();g.gain.value=i===0?1:0;n.connect(g);g.connect(tvBus);v._sel=g;});
+  addSrc(tvBus,hasTV,tvDir,VOL.tv,VOL.tvFloor);
+}
+const camDir=new THREE.Vector3(), camRight=new THREE.Vector3();
+function updateAudio(){
+  if(!actx)return;
+  camera.getWorldDirection(camDir); camRight.crossVectors(camDir,camera.up).normalize();
+  for(const s of sources){
+    let target=0,pan=0;
+    if(s.on()){const f=Math.pow((camDir.dot(s.d)+1)/2,3); target=s.floor+(s.base-s.floor)*f; pan=Math.max(-1,Math.min(1,camRight.dot(s.d)*0.9));}
+    s.g.gain.setTargetAtTime(target,actx.currentTime,0.15); if(s.p)s.p.pan.setTargetAtTime(pan,actx.currentTime,0.15);
+  }
+}
+
+// ---------- link arrows ----------
+function arrowTex(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.fillStyle='rgba(0,0,0,.32)';x.beginPath();x.arc(128,128,118,0,6.283);x.fill();
+  x.strokeStyle='rgba(255,255,255,.95)';x.fillStyle='rgba(255,255,255,.95)';x.lineWidth=8;x.beginPath();x.arc(128,128,112,0,6.283);x.stroke();
+  x.lineWidth=16;x.lineCap='round';x.lineJoin='round';
+  if(type==='s'){x.beginPath();x.arc(128,128,34,0,6.283);x.fill();x.lineWidth=6;x.beginPath();x.arc(128,128,62,0,6.283);x.stroke();}
+  else if(type==='l'||type==='r'){if(type==='l'){x.translate(256,0);x.scale(-1,1);}
+    x.beginPath();x.moveTo(96,184);x.lineTo(96,128);x.quadraticCurveTo(96,92,132,92);x.lineTo(168,92);x.stroke();
+    x.beginPath();x.moveTo(146,64);x.lineTo(174,92);x.lineTo(146,120);x.stroke();}
+  else{x.beginPath();x.moveTo(82,148);x.lineTo(128,100);x.lineTo(174,148);x.stroke();}
+  return new THREE.CanvasTexture(c);}
+const aTexs={f:arrowTex('f'),l:arrowTex('l'),r:arrowTex('r'),s:arrowTex('s')};
+const linkGroup=new THREE.Group(); scene.add(linkGroup);
+function buildLinks(id){linkGroup.clear();
+  PANOS[id].links.forEach(l=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:aTexs[l.t||'f'],depthTest:false,transparent:true}));
+    m.position.copy(dir(l.u,l.v).multiplyScalar(200)); m.scale.set(24,24,1); m.renderOrder=6; m.userData.to=l.to; m.userData.link=l; linkGroup.add(m);});}
+
+// ---------- view / navigation ----------
+let cur=null, lon=0, lat=0, level=1;   // level: 1 = full light, DIM_MIN = lowest
+function lookAtUV(u,v){lon=u*360; lat=(0.5-v)*180;}
+function applyView(){lat=Math.max(-85,Math.min(85,lat)); const ph=THREE.MathUtils.degToRad(lon), th=THREE.MathUtils.degToRad(90-lat);
+  camera.lookAt(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th));}
+const fadeEl=document.getElementById('fade'), loadEl=document.getElementById('load'), plate=document.getElementById('plate');
+async function go(id,first){
+  const P=PANOS[id];
+  if(!first){fadeEl.style.opacity=1; await new Promise(r=>setTimeout(r,350));}
+  loadEl.style.opacity=1; const [t,n]=await Promise.all([loadTex(P.img),P.night?loadTex(P.night):null]); loadEl.style.opacity=0;
+  matA.map=t;matA.needsUpdate=true;
+  if(n){matB.map=n;matB.needsUpdate=true;}
+  cur=id; scene.remove(tvMesh); if(P.tv){fitTV();scene.add(tvMesh);} buildLinks(id); buildHandles(); if(typeof editing!=='undefined'&&editing){fillTo();} lookAtUV(P.start,0.5); applyLevel();
+  document.getElementById('room').textContent=P.name;
+  plate.classList.toggle('nodim',!P.night);
+  fadeEl.style.opacity=0;
+  if(P.tv&&!hinted&&(hinted=true))showHint('Πάτα την τηλεόραση για αλλαγή καναλιού · Γύρνα το dimmer');
+  P.links.forEach(l=>{loadTex(PANOS[l.to].img);if(PANOS[l.to].night)loadTex(PANOS[l.to].night);});
+}
+let hintT=null,hinted=false;function showHint(s){const h=document.getElementById('hint');h.textContent=s;h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,4500);}
+
+// ---------- dimmer knob ----------
+const knob=document.getElementById('knob'), knobWrap=document.getElementById('knobWrap');
+(function ticks(){const m=document.getElementById('knobMod');for(let i=0;i<=6;i++){const a=(-135+i*45)*Math.PI/180, r=29;const d=document.createElement('span');d.className='tick';
+  d.style.left=`calc(50% + ${Math.sin(a)*r}px - 1.5px)`;d.style.top=`calc(50% - ${Math.cos(a)*r}px - 1.5px)`;m.appendChild(d);}})();
+function applyLevel(){
+  const k=(1-level)/(1-DIM_MIN);                 // 0 = full light, 1 = lowest
+  matB.opacity=cur&&PANOS[cur].night?k:0;  // lowest step = Homestyler night render
+  knob.style.transform=`rotate(${-135+270*((level-DIM_MIN)/(1-DIM_MIN))}deg)`;
+}
+let kDrag=null;
+knobWrap.addEventListener('pointerdown',e=>{e.stopPropagation();knobWrap.setPointerCapture(e.pointerId);kDrag={y:e.clientY,x:e.clientX,l:level};});
+knobWrap.addEventListener('pointermove',e=>{if(!kDrag)return;const d=(kDrag.y-e.clientY)+(e.clientX-kDrag.x);level=Math.max(DIM_MIN,Math.min(1,kDrag.l+d/160));applyLevel();});
+knobWrap.addEventListener('pointerup',()=>kDrag=null);knobWrap.addEventListener('pointercancel',()=>kDrag=null);
+knobWrap.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();level=Math.max(DIM_MIN,Math.min(1,level-e.deltaY/800));applyLevel();},{passive:false});
+// a tap on the knob without dragging: step between full and lowest, with a smooth fade
+let dimAnim=null;
+knobWrap.addEventListener('click',e=>{if(kDrag)return;const from=level,to=level>0.7?DIM_MIN:1,t0=performance.now();
+  dimAnim=now=>{const k=Math.min(1,(now-t0)/900);level=from+(to-from)*(k*k*(3-2*k));applyLevel();if(k>=1)dimAnim=null;};});
+let downPos=null;knobWrap.addEventListener('pointerdown',e=>downPos=[e.clientX,e.clientY],true);
+knobWrap.addEventListener('click',e=>{if(downPos&&Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1])>4){e.stopImmediatePropagation();dimAnim=null;}},true);
+
+const snd=document.getElementById('snd');
+snd.onclick=()=>{muted=!muted; if(master)master.gain.setTargetAtTime(muted?0:1,actx.currentTime,0.05); snd.classList.toggle('off',muted);};
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)document.getElementById('fs').style.display='none';
+document.getElementById('fs').onclick=()=>{const d=document.documentElement; try{if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen).call(d);else document.exitFullscreen();}catch(e){}};
+
+
+// ---------- edit mode (open the page with #edit) ----------
+let editing=false, sel=null, dragArrow=null;
+const eType=document.getElementById('eType'), eTo=document.getElementById('eTo'), eInfo=document.getElementById('eInfo'), eDel=document.getElementById('eDel'), eGo=document.getElementById('eGo');
+function uvFromDir(d){let u=Math.atan2(d.z,d.x)/(2*Math.PI);if(u<0)u+=1;return [u,Math.acos(Math.max(-1,Math.min(1,d.y)))/Math.PI];}
+function saveLinks(){try{const o={};for(const k in PANOS)o[k]=PANOS[k].links;localStorage.setItem(KEY+'Links',JSON.stringify(o));}catch(e){}}
+function fillTo(){eTo.innerHTML=Object.keys(PANOS).filter(k=>k!==cur).map(k=>`<option value="${k}">${PANOS[k].name}</option>`).join('');}
+function select(m){sel=m;linkGroup.children.forEach(x=>x.material.opacity=(!m||x===m)?1:0.45);
+  eDel.disabled=eGo.disabled=!m; if(m){eTo.value=m.userData.to; eType.value=m.userData.link.t||'f'; eInfo.textContent='→ '+PANOS[m.userData.to].name;} else eInfo.textContent=hasTV()?'Σύρε βελάκια ή γωνίες τηλεόρασης':'Σύρε ένα βελάκι στη θέση του';}
+const eOpen=document.getElementById('eOpen');
+function isEditor(){try{return localStorage.getItem('homieEditor')==='1';}catch(e){return false;}}
+function setEditing(on){editing=on;document.body.classList.toggle('editing',on);select(null);buildHandles();if(on){fillTo();try{localStorage.setItem('homieEditor','1');}catch(e){}}
+  eOpen.style.display=(!on&&(isEditor()||window.__wasEditing))?'flex':'none'; if(on)window.__wasEditing=true;}
+eOpen.onclick=()=>setEditing(true);
+if(isEditor())eOpen.style.display='flex';
+addEventListener('hashchange',()=>setEditing(location.hash==='#edit'));
+eType.onchange=()=>{if(sel){sel.userData.link.t=eType.value;sel.material.map=aTexs[eType.value];sel.material.needsUpdate=true;saveLinks();}};
+eTo.onchange=()=>{if(sel){sel.userData.link.to=eTo.value;sel.userData.to=eTo.value;saveLinks();select(sel);}};
+document.getElementById('eAdd').onclick=()=>{camera.getWorldDirection(camDir);const d=camDir.clone();d.y=Math.min(d.y,-0.35);d.normalize();
+  const [u,v]=uvFromDir(d);const l={to:eTo.value||Object.keys(PANOS).find(k=>k!==cur),u:+u.toFixed(4),v:+v.toFixed(4),t:eType.value};PANOS[cur].links.push(l);buildLinks(cur);saveLinks();
+  select(linkGroup.children[linkGroup.children.length-1]);};
+eDel.onclick=()=>{if(!sel)return;const L=PANOS[cur].links;L.splice(L.indexOf(sel.userData.link),1);buildLinks(cur);saveLinks();select(null);};
+eGo.onclick=()=>{if(sel)go(sel.userData.to).then(()=>{fillTo();select(null);});};
+document.getElementById('eExit').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);setEditing(false);};
+document.getElementById('eCopy').onclick=()=>{const o={};for(const k in PANOS)o[k]=PANOS[k].links.map(l=>[l.to,+l.u.toFixed(4),+l.v.toFixed(4),l.t||'f']);
+  o._tv=tvAll();const txt='HOMIE-LINKS '+JSON.stringify(o);document.getElementById('codeTxt').value=txt;document.getElementById('codeBox').style.display='flex';
+  try{navigator.clipboard.writeText(txt).catch(()=>{});}catch(e){} };
+document.getElementById('codeClose').onclick=()=>document.getElementById('codeBox').style.display='none';
+const hGroup=new THREE.Group();scene.add(hGroup);const hTexC={};
+function hTex(col){if(hTexC[col])return hTexC[col];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  g.beginPath();g.arc(32,32,24,0,7);g.fillStyle='rgba(0,0,0,.35)';g.fill();g.lineWidth=6;g.strokeStyle=col;g.stroke();g.beginPath();g.arc(32,32,7,0,7);g.fillStyle=col;g.fill();
+  return hTexC[col]=new THREE.CanvasTexture(c);}
+const MESHES={tv:{col:'#ffffff'}};
+function tvAll(){const o={};for(const k in PANOS)if(PANOS[k].tv)o[k]=PANOS[k].tv.c;return o;}
+function buildHandles(){while(hGroup.children.length){const o=hGroup.children.pop();o.geometry&&o.geometry!==undefined&&o.type==='Line'&&o.geometry.dispose();}
+  if(!editing||!hasTV())return;
+  for(const k in MESHES){const c=PANOS[cur][k].c,col=MESHES[k].col,d=c.map(p=>dir(p[0],p[1]));
+    const pts=[];for(let e=0;e<4;e++)for(let i=0;i<=12;i++)pts.push(d[e].clone().lerp(d[(e+1)%4],i/12).normalize().multiplyScalar(R*0.95));
+    const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9}));ln.renderOrder=7;hGroup.add(ln);
+    c.forEach((p,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:hTex(col),depthTest:false,transparent:true}));s.position.copy(dir(p[0],p[1]).multiplyScalar(200));s.scale.set(8,8,1);s.renderOrder=8;s.userData.h={k,i};hGroup.add(s);});}}
+function saveMesh(){try{localStorage.setItem(KEY+'Mesh',JSON.stringify(tvAll()));}catch(e){}}
+let dragH=null;
+function pickHandle(e){if(!hasTV())return null;mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,camera);const h=ray.intersectObjects(hGroup.children.filter(o=>o.isSprite));return h.length?h[0].object.userData.h:null;}
+function moveHandle(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,camera);const [u,v]=uvFromDir(ray.ray.direction.clone().normalize());
+  const c=PANOS[cur][dragH.k].c;c[dragH.i]=[+u.toFixed(4),+v.toFixed(4)];fitTV();buildHandles();}
+function pickArrow(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,camera);const h=ray.intersectObjects(linkGroup.children);return h.length?h[0].object:null;}
+function moveArrow(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,camera);const d=ray.ray.direction.clone().normalize();
+  const [u,v]=uvFromDir(d);dragArrow.userData.link.u=u;dragArrow.userData.link.v=v;dragArrow.position.copy(d.multiplyScalar(200));}
+
+// ---------- look-around controls ----------
+let down=false,moved=0,px=0,py=0,pinch=null; const ptrs=new Map();
+canvas.addEventListener('pointerdown',e=>{if(editing){const h=pickHandle(e);if(h){dragH=h;eInfo.textContent='Γωνία τηλεόρασης';canvas.setPointerCapture(e.pointerId);return;}const a=pickArrow(e);if(a){dragArrow=a;select(a);canvas.setPointerCapture(e.pointerId);return;}}canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);down=true;moved=0;px=e.clientX;py=e.clientY;canvas.classList.add('drag');});
+canvas.addEventListener('pointermove',e=>{if(dragH){moveHandle(e);return;}if(dragArrow){moveArrow(e);return;}if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){camera.fov=Math.max(35,Math.min(100,camera.fov*pinch/d));camera.updateProjectionMatrix();}pinch=d;moved=99;return;}
+  if(!down)return; const dx=e.clientX-px,dy=e.clientY-py; moved+=Math.abs(dx)+Math.abs(dy); const k=camera.fov/innerHeight;
+  lon-=dx*k; lat+=dy*k; px=e.clientX;py=e.clientY;});
+function up(e){if(dragH){dragH=null;saveMesh();return;}if(dragArrow){dragArrow=null;saveLinks();return;}ptrs.delete(e.pointerId); if(ptrs.size<2)pinch=null; if(ptrs.size===0){down=false;canvas.classList.remove('drag'); if(moved<6&&e.type==='pointerup')click(e);}}
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();camera.fov=Math.max(35,Math.min(100,camera.fov+e.deltaY*0.04));camera.updateProjectionMatrix();},{passive:false});
+const ray=new THREE.Raycaster(), mv=new THREE.Vector2();
+function click(e){
+  mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(mv,camera);
+  const hit=ray.intersectObjects(linkGroup.children); if(hit.length){if(editing)select(hit[0].object);else go(hit[0].object.userData.to);return;}
+  if(editing){select(null);return;}
+  if(hasTV()&&ray.intersectObject(tvMesh).length) switchChannel();
+}
+function switchChannel(){
+  const old=ch; ch=(ch+1)%vTV.length; const v=vTV[ch];
+  v.currentTime=0; v.play().catch(()=>{}); tvMesh.material.map=texTV[ch]; tvMesh.material.needsUpdate=true;
+  if(vTV[old]._sel){vTV[old]._sel.gain.value=0; vTV[ch]._sel.gain.value=1;}
+  setTimeout(()=>vTV[old].pause(),60);
+}
+canvas.addEventListener('mousemove',e=>{if(down)return;mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,camera);
+  canvas.style.cursor=(ray.intersectObjects(linkGroup.children).length||(hasTV()&&ray.intersectObject(tvMesh).length))?'pointer':'';});
+
+// ---------- loop ----------
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(dimAnim)dimAnim(now);
+  const s=1+0.06*Math.sin(now/350); linkGroup.children.forEach(m=>m.scale.set(24*s,24*s,1));
+  applyView(); updateAudio(); renderer.render(scene,camera); requestAnimationFrame(loop);
+}
+
+// ---------- start ----------
+const goBtn=document.getElementById('go');
+Promise.all([loadTex('p1.jpg'),loadTex('p1n.jpg')]).then(()=>{goBtn.disabled=false;goBtn.textContent='Ξεκίνα την περιήγηση';}).catch(()=>{goBtn.textContent='Σφάλμα φόρτωσης';});
+goBtn.onclick=()=>{
+  try{initAudio();}catch(e){console.warn(e);}
+  if(actx&&actx.state==='suspended')actx.resume();
+  vTV[0].play().catch(()=>{});
+  document.getElementById('start').style.display='none';
+  go('p1',true).then(()=>{if(location.hash==='#edit')setEditing(true);}); requestAnimationFrame(loop);
+};
+window.__tour={dbg:()=>vTV.map(v=>[v.currentTime,v.duration,v.ended,v.seekable.length]),seekEnd:()=>{const v=vTV[ch];v.currentTime=v.duration-1;},hs:(k,i)=>{const p=dir(...PANOS[cur][k].c[i]).multiplyScalar(200).project(camera);return [(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight];},mesh:tvAll,go,lookAtUV,switchChannel,setLevel:l=>{level=l;applyLevel();},vids:()=>vTV.map(v=>({p:v.paused,rs:v.readyState}))};
+})();
+</script>
+</body>
+</html>
+
+HOMIEHTML;
+}
